@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="theme-color" content="#ff4444">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="StreamTTS">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="Speak YouTube live chat, super chats, and memberships aloud. 15+ voices, background audio, home-screen ready.">
+<meta name="application-name" content="StreamTTS">
+<meta name="color-scheme" content="dark light">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ff4444'/%3E%3Cpolygon points='12,8 12,24 26,16' fill='%23fff'/%3E%3C/svg%3E" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='32' fill='%23ff4444'/%3E%3Cpolygon points='72,56 72,136 144,96' fill='%23fff'/%3E%3C/svg%3E">
+<title>StreamTTS — Live Chat Reader</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container" role="main">
+
+  <header class="card" style="padding:16px 20px;display:flex;align-items:center;gap:12px">
+    <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" style="flex-shrink:0">
+      <circle cx="12" cy="12" r="10" fill="#ff4444"/>
+      <polygon points="10,7 10,17 18,12" fill="#fff"/>
+    </svg>
+    <div>
+      <h1>StreamTTS</h1>
+      <p style="font-size:0.8rem;color:var(--text2)">Live Chat Voice Reader</p>
+    </div>
+  </header>
+
+  <section class="card" aria-label="Connection settings">
+    <h2>Connect</h2>
+    <div class="connector">
+      <div class="form-group">
+        <label for="urlInput">YouTube Live URL</label>
+        <input type="url" id="urlInput" class="input" placeholder="https://youtube.com/watch?v=..." autocomplete="url" enterkeyhint="go" aria-describedby="urlHint">
+        <p id="urlHint" class="sr-only">Enter the URL of a currently live YouTube stream</p>
+      </div>
+      <div class="form-group">
+        <label for="keyInput">YouTube Data API Key</label>
+        <input type="text" id="keyInput" class="input" placeholder="AIzaSy..." autocomplete="off" enterkeyhint="go" aria-describedby="keyHint">
+        <p id="keyHint" class="sr-only">Get this from Google Cloud Console → APIs & Services → Credentials</p>
+      </div>
+      <button id="connectBtn" class="btn btn-primary">Connect to Live Chat</button>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Connection status">
+    <div class="status-bar" role="status" aria-live="polite">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span class="status-text">Disconnected</span>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Voice and notification settings">
+    <h2>Settings</h2>
+
+    <div class="voice-row setting-control">
+      <label for="voiceSelect" style="display:block;font-size:0.85rem;font-weight:600;color:var(--text2);margin-bottom:4px">
+        Voice <span id="voiceCount" style="font-weight:400;font-size:0.75rem"></span>
+      </label>
+      <select id="voiceSelect" aria-label="Select text-to-speech voice"></select>
+    </div>
+
+    <div class="controls-grid" role="group" aria-label="Notification toggles">
+      <label class="control-item setting-control">
+        <span class="label">Chat messages</span>
+        <span class="toggle">
+          <input type="checkbox" id="chatToggle" checked aria-label="Toggle chat message reading">
+          <span class="slider" aria-hidden="true"></span>
+        </span>
+      </label>
+      <label class="control-item setting-control">
+        <span class="label">Super Chat &amp; Donations</span>
+        <span class="toggle">
+          <input type="checkbox" id="superChatToggle" checked aria-label="Toggle super chat and donation reading">
+          <span class="slider" aria-hidden="true"></span>
+        </span>
+      </label>
+      <label class="control-item setting-control">
+        <span class="label">Memberships</span>
+        <span class="toggle">
+          <input type="checkbox" id="membershipToggle" checked aria-label="Toggle membership notification reading">
+          <span class="slider" aria-hidden="true"></span>
+        </span>
+      </label>
+    </div>
+
+    <div class="volume-row setting-control">
+      <span class="vol-icon" aria-hidden="true">🔈</span>
+      <label for="volumeSlider" class="sr-only">Volume</label>
+      <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.7" aria-label="Notification volume">
+      <span id="volumeValue" style="font-size:0.85rem;min-width:36px;text-align:right;color:var(--text2)">70%</span>
+      <span class="vol-icon" aria-hidden="true">🔊</span>
+    </div>
+
+    <div class="test-btns">
+      <button id="testSoundBtn" class="btn btn-secondary btn-small" aria-label="Play test notification sound">Test Sound</button>
+      <button id="testVoiceBtn" class="btn btn-secondary btn-small" aria-label="Speak test voice message">Test Voice</button>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Activity log">
+    <div class="card-header">
+      <h2>Activity Log</h2>
+      <button id="clearLogBtn" class="btn btn-secondary btn-small" aria-label="Clear activity log">Clear</button>
+    </div>
+    <div class="log-container" role="log" aria-live="off" aria-label="Recent chat activity"></div>
+  </section>
+
+  <footer style="text-align:center;padding:16px 0;font-size:0.75rem;color:var(--text2)">
+    <p>Requires a YouTube Data API v3 key from <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Google Cloud Console</a>.</p>
+    <p style="margin-top:4px">Add to your Home Screen for the best experience.</p>
+  </footer>
+
+</div>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+</script>
+<script src="app.js"></script>
+</body>
+</html>

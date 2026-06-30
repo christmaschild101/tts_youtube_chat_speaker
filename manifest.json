@@ -1,0 +1,30 @@
+{
+  "name": "StreamTTS — Live Chat Reader",
+  "short_name": "StreamTTS",
+  "description": "Reads YouTube live chat, super chats, and memberships aloud with customizable voices",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d0d1a",
+  "theme_color": "#ff4444",
+  "categories": ["entertainment", "social", "utilities"],
+  "lang": "en",
+  "dir": "ltr",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='32' fill='%230d0d1a'/%3E%3Ccircle cx='96' cy='96' r='72' fill='%23ff4444'/%3E%3Cpolygon points='76,60 76,132 144,96' fill='%23ffffff'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='64' fill='%230d0d1a'/%3E%3Ccircle cx='256' cy='256' r='192' fill='%23ff4444'/%3E%3Cpolygon points='200,160 200,352 384,256' fill='%23ffffff'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [],
+  "prefer_related_applications": false
+}
